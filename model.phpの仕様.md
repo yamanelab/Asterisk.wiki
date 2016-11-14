@@ -1,5 +1,6 @@
 model.phpにはModelクラスが実装してある。
 Modelクラスの詳細は以下の通り。
+model.phpは仕様変更の可能性あり。
 
 ## メソッド
 
@@ -22,3 +23,20 @@ Modelクラスの詳細は以下の通り。
 
 * ファイルはJSON形式でJSON_PATH(="member_data.json")に保存されている
 * データの修正の度にデータ更新をしている
+
+## サンプルコード
+
+```
+// モデルを取得する(この時点でファイルロードしてる)
+$model = new Model();
+
+// 全メンバーの名前書き出し
+foreach($model->getMemberList() as $id) {
+    $member = $model->getMemberDetail($id);
+    echo $member->name;
+}
+
+// メンバー追加
+$newMember = new Member("ID", "名前", "画像", "コメント", "入退出状況", "更新日時");
+$model->addMember($newMember->id, $newMember);
+```
